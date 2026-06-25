@@ -7,7 +7,9 @@ const ProjectForm = ({ isOpen, onClose, onSubmit, project = null }) => {
     description: '',
     studentName: '',
     status: 'Pending',
-    dueDate: ''
+    dueDate: '',
+    githubRepository: '',
+    technologies: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -26,7 +28,9 @@ const ProjectForm = ({ isOpen, onClose, onSubmit, project = null }) => {
         description: project.description || '',
         studentName: project.studentName || '',
         status: project.status || 'Pending',
-        dueDate: formattedDate
+        dueDate: formattedDate,
+        githubRepository: project.githubRepository || '',
+        technologies: project.technologies ? project.technologies.join(', ') : ''
       });
     } else {
       setFormData({
@@ -34,7 +38,9 @@ const ProjectForm = ({ isOpen, onClose, onSubmit, project = null }) => {
         description: '',
         studentName: '',
         status: 'Pending',
-        dueDate: ''
+        dueDate: '',
+        githubRepository: '',
+        technologies: ''
       });
     }
     setErrors({});
@@ -93,7 +99,14 @@ const ProjectForm = ({ isOpen, onClose, onSubmit, project = null }) => {
 
     setIsSubmitting(true);
     try {
-      await onSubmit(formData);
+      const payload = {
+        ...formData,
+        githubRepository: formData.githubRepository.trim(),
+        technologies: formData.technologies
+          ? formData.technologies.split(',').map(t => t.trim()).filter(Boolean)
+          : []
+      };
+      await onSubmit(payload);
       onClose();
     } catch (err) {
       // Handle server-side validation error structure
@@ -188,6 +201,54 @@ const ProjectForm = ({ isOpen, onClose, onSubmit, project = null }) => {
             {errors.studentName && (
               <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
                 <AlertCircle className="w-3 h-3" /> {errors.studentName}
+              </p>
+            )}
+          </div>
+
+          {/* GitHub Repository */}
+          <div>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              GitHub Repository URL (Optional)
+            </label>
+            <input
+              type="url"
+              name="githubRepository"
+              value={formData.githubRepository}
+              onChange={handleChange}
+              placeholder="e.g. https://github.com/username/project"
+              className={`w-full px-4 py-2.5 rounded-xl border bg-white/50 dark:bg-slate-900/45 text-slate-900 dark:text-white transition-all input-focus-ring ${
+                errors.githubRepository 
+                  ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/25' 
+                  : 'border-slate-200 dark:border-slate-800'
+              }`}
+            />
+            {errors.githubRepository && (
+              <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" /> {errors.githubRepository}
+              </p>
+            )}
+          </div>
+
+          {/* Technologies Used */}
+          <div>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              Technologies (Optional, comma-separated)
+            </label>
+            <input
+              type="text"
+              name="technologies"
+              value={formData.technologies}
+              onChange={handleChange}
+              placeholder="e.g. React, Node.js, Tailwind CSS"
+              className={`w-full px-4 py-2.5 rounded-xl border bg-white/50 dark:bg-slate-900/45 text-slate-900 dark:text-white transition-all input-focus-ring ${
+                errors.technologies 
+                  ? 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/25' 
+                  : 'border-slate-200 dark:border-slate-800'
+              }`}
+            />
+            {errors.technologies && (
+              <p className="mt-1 text-xs text-rose-500 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" /> {errors.technologies}
               </p>
             )}
           </div>

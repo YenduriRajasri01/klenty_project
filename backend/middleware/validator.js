@@ -28,6 +28,14 @@ const validateProject = [
     .notEmpty().withMessage('Due date is required')
     .isISO8601().withMessage('Due date must be a valid ISO 8601 date format'),
   
+  body('githubRepository')
+    .optional()
+    .trim(),
+
+  body('technologies')
+    .optional()
+    .isArray().withMessage('Technologies must be an array of strings'),
+  
   (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {

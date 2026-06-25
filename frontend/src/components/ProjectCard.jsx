@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 
 const ProjectCard = ({ project, onEdit, onDelete, onViewDetails }) => {
   const { user } = useAuth();
-  const { _id, title, description, studentName, status, dueDate } = project;
+  const { _id, title, description, studentName, status, dueDate, technologies } = project;
 
   const isAdmin = user?.role === 'Admin';
 
@@ -57,9 +57,28 @@ const ProjectCard = ({ project, onEdit, onDelete, onViewDetails }) => {
         </h3>
 
         {/* Description */}
-        <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-3 mb-4 leading-relaxed">
+        <p className="text-sm text-slate-500 dark:text-slate-400 line-clamp-3 mb-3 leading-relaxed">
           {description}
         </p>
+
+        {/* Technologies */}
+        {technologies && technologies.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-4">
+            {technologies.slice(0, 3).map((tech, idx) => (
+              <span 
+                key={idx} 
+                className="px-2 py-0.5 text-[10px] font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-350 border border-slate-200/50 dark:border-slate-800/40"
+              >
+                {tech}
+              </span>
+            ))}
+            {technologies.length > 3 && (
+              <span className="px-1.5 py-0.5 text-[10px] font-bold text-slate-450 dark:text-slate-500">
+                +{technologies.length - 3}
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Footer Info */}

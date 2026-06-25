@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, MessageSquare, History, User, Calendar, Send, Shield, Clock } from 'lucide-react';
+import { X, MessageSquare, History, User, Calendar, Send, Shield, Clock, Code } from 'lucide-react';
 
 const ProjectDetailsModal = ({ 
   isOpen, 
@@ -86,6 +86,22 @@ const ProjectDetailsModal = ({
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-h-[160px] overflow-y-auto pr-1">
               {project.description}
             </p>
+
+            {project.technologies && project.technologies.length > 0 && (
+              <div className="pt-2">
+                <p className="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider mb-1.5">Technologies</p>
+                <div className="flex flex-wrap gap-1">
+                  {project.technologies.map((tech, idx) => (
+                    <span 
+                      key={idx} 
+                      className="px-2 py-0.5 text-xs font-semibold rounded-lg bg-slate-200/50 dark:bg-slate-800 text-slate-705 dark:text-slate-300 border border-slate-200/30 dark:border-slate-800/40"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="mt-6 pt-4 border-t border-slate-200/50 dark:border-slate-800/30 space-y-3 text-sm">
@@ -114,6 +130,23 @@ const ProjectDetailsModal = ({
                 <p>{formatDate(project.createdAt)}</p>
               </div>
             </div>
+
+            {project.githubRepository && (
+              <div className="flex items-start gap-2.5 text-slate-600 dark:text-slate-350 font-medium pt-1">
+                <Code className="w-4 h-4 text-slate-400 mt-1 flex-shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">GitHub Codebase</p>
+                  <a 
+                    href={project.githubRepository} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="text-xs text-indigo-650 dark:text-indigo-400 hover:underline break-all block"
+                  >
+                    {project.githubRepository.replace(/^https?:\/\/(www\.)?github\.com\//, '')}
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

@@ -28,6 +28,8 @@ const ProjectSchema = new mongoose.Schema({
       createdAt: { type: Date, default: Date.now }
     }
   ],
+  githubRepository: { type: String, trim: true, default: '' },
+  technologies: [{ type: String, trim: true }],
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
 }, {
@@ -47,6 +49,8 @@ const seedData = [
     description: 'An augmented reality smartphone app to navigate campus buildings using camera tracking.',
     status: 'In Progress',
     studentName: 'Alice Johnson',
+    githubRepository: 'https://github.com/YenduriRajasri01/ar-navigation',
+    technologies: ['React Native', 'ARKit', 'Node.js', 'Swift'],
     dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days from now
     createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
@@ -81,6 +85,8 @@ const seedData = [
     description: 'IoT automated plant watering and temperature regulator using ESP32.',
     status: 'Completed',
     studentName: 'Bob Smith',
+    githubRepository: 'https://github.com/YenduriRajasri01/smart-greenhouse',
+    technologies: ['ESP32', 'C++', 'IoT', 'MQTT'],
     dueDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // 2 days ago
     createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
     updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
@@ -120,6 +126,8 @@ const seedData = [
     description: 'A markdown-based portfolio builder with customizable CSS themes.',
     status: 'Pending',
     studentName: 'Charlie Brown',
+    githubRepository: '',
+    technologies: ['React', 'Vite', 'Tailwind CSS'],
     dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -206,6 +214,8 @@ class Project {
       description: data.description,
       status: data.status || 'Pending',
       studentName: data.studentName,
+      githubRepository: data.githubRepository || '',
+      technologies: data.technologies || [],
       dueDate: new Date(data.dueDate).toISOString(),
       comments: data.comments || [],
       activities: data.activities || [],
@@ -227,6 +237,8 @@ class Project {
       ...memoryStore[index],
       ...data,
       dueDate: data.dueDate ? new Date(data.dueDate).toISOString() : memoryStore[index].dueDate,
+      githubRepository: data.githubRepository !== undefined ? data.githubRepository : memoryStore[index].githubRepository,
+      technologies: data.technologies !== undefined ? data.technologies : memoryStore[index].technologies,
       updatedAt: new Date().toISOString()
     };
     return memoryStore[index];

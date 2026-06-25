@@ -111,6 +111,25 @@ const KanbanBoard = ({ projects, userRole, onUpdateStatus, onEdit, onDelete, onV
                       {project.description}
                     </p>
 
+                    {/* Technologies */}
+                    {project.technologies && project.technologies.length > 0 && (
+                      <div className="flex flex-wrap gap-1">
+                        {project.technologies.slice(0, 2).map((tech, idx) => (
+                          <span 
+                            key={idx} 
+                            className="px-1.5 py-0.5 text-[9px] font-semibold rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-355 border border-slate-200/50 dark:border-slate-800/40"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.technologies.length > 2 && (
+                          <span className="px-1 py-0.5 text-[9px] font-bold text-slate-450 dark:text-slate-500">
+                            +{project.technologies.length - 2}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
                     {/* Metadata */}
                     <div className="flex flex-col gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/40 text-[11px] font-medium text-slate-500">
                       <div className="flex items-center gap-1.5">
